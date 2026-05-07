@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+.supabase/
+supabase/.temp/
+*.exe
+dist/
+build/
+.next/
+coverage/
+.temp/
+temp-*/

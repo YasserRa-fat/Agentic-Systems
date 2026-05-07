@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ─── Design Token Overrides ────────────────────────────────────────────────── */
+:root {
+  --accent:       #4F46E5;   /* deep indigo — primary brand accent */
+  --accent-hover: #4338CA;
+  --near-black:   #0A0A0B;
+  --warm-white:   #FAFAF8;
+  --surface:      #141415;   /* card backgrounds in dark mode */
+  --surface-2:    #1E1E20;   /* elevated surfaces */
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-light: rgba(0, 0, 0, 0.08);
+  --radius:       12px;
+  --radius-sm:    8px;
+  --radius-lg:    16px;
+
+  /* Light mode defaults */
+  --bg:           var(--warm-white);
+  --fg:           var(--near-black);
+  --card-bg:      #FFFFFF;
+  --card-border:  var(--border-light);
+  --muted:        #6B7280;
+  --muted-bg:     #F3F4F6;
+}
+
+.dark {
+  --bg:           var(--near-black);
+  --fg:           var(--warm-white);
+  --card-bg:      var(--surface);
+  --card-border:  var(--border);
+  --muted:        #9CA3AF;
+  --muted-bg:     var(--surface-2);
+}
+
+/* ─── Tailwind v4 Theme Mapping ──────────────────────────────────────────────── */
+@theme inline {
+  --color-background:  var(--bg);
+  --color-foreground:  var(--fg);
+  --color-accent:      var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-surface:     var(--surface);
+  --color-surface-2:   var(--surface-2);
+  --color-muted:       var(--muted);
+  --color-muted-bg:    var(--muted-bg);
+  --color-card:        var(--card-bg);
+  --color-border:      var(--card-border);
+  --font-sans:         'Inter', system-ui, sans-serif;
+  --font-mono:         'Geist Mono', 'Fira Code', monospace;
+  --radius-default:    var(--radius);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────────── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Custom scrollbar — subtle, not obtrusive */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Focus ring — replaces browser default with design-system version */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Chat bubble link styles */
+.chat-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Typing animation for GeneratingState */
+@keyframes pulse-bar {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.6; }
+  50%       { transform: scaleY(1);   opacity: 1;   }
+}
+
+/* Skeleton loading shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted-bg) 25%,
+    color-mix(in srgb, var(--muted-bg) 60%, transparent) 50%,
+    var(--muted-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
